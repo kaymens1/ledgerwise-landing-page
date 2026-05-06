@@ -1,0 +1,1147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LedgerWise Partners | Chartered Accountants — Accra, Ghana</title>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --ink:       #12243A;
+      --ink-mid:   #1E3A57;
+      --ink-soft:  #2C4A6A;
+      --gold:      #B8860B;
+      --gold-warm: #D4A017;
+      --ash:       #6B7280;
+      --mist:      #9CA3AF;
+      --border:    #DDE3EA;
+      --rule:      #E8ECF0;
+      --fog:       #F2F5F8;
+      --snow:      #F8FAFB;
+      --white:     #FFFFFF;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Outfit', sans-serif;
+      color: var(--ink);
+      background: var(--white);
+      font-size: 15px;
+      line-height: 1.65;
+    }
+
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: var(--snow); }
+    ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: var(--white);
+      border-bottom: 1px solid var(--rule);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 7%; height: 64px;
+      transition: box-shadow 0.3s;
+    }
+
+    nav.raised { box-shadow: 0 1px 20px rgba(18,36,58,0.08); }
+
+    .nav-logo {
+      display: flex; align-items: center; gap: 12px;
+      text-decoration: none;
+    }
+
+    .nav-mark {
+      width: 34px; height: 34px;
+      border: 1.5px solid var(--ink);
+      display: grid; place-items: center;
+      font-family: 'EB Garamond', serif;
+      font-size: 17px; font-weight: 600;
+      color: var(--ink); letter-spacing: -0.5px;
+    }
+
+    .nav-wordmark {
+      font-family: 'EB Garamond', serif;
+      font-size: 17px; font-weight: 500;
+      color: var(--ink); letter-spacing: 0.3px;
+    }
+
+    .nav-links { display: flex; align-items: center; gap: 36px; list-style: none; }
+
+    .nav-links a {
+      font-size: 13px; font-weight: 400;
+      color: var(--ash); text-decoration: none;
+      letter-spacing: 0.3px;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--ink); }
+
+    .nav-contact {
+      font-size: 13px; font-weight: 500;
+      color: var(--ink) !important;
+      border-bottom: 1px solid var(--ink);
+      padding-bottom: 1px;
+    }
+
+    /* Mobile nav toggle */
+    .nav-mobile-toggle {
+      display: none;
+      background: none; border: none; cursor: pointer;
+      padding: 4px; color: var(--ink);
+    }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: grid; grid-template-columns: 1fr 1fr;
+      padding-top: 64px;
+    }
+
+    .hero-left {
+      background: var(--ink);
+      padding: 80px 8% 80px 7%;
+      display: flex; flex-direction: column; justify-content: center;
+      position: relative; overflow: hidden;
+    }
+
+    .hero-left::before {
+      content: '';
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.015) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.015) 1px, transparent 1px);
+      background-size: 48px 48px;
+      pointer-events: none;
+    }
+
+    .hero-left::after {
+      content: '';
+      position: absolute; bottom: 0; left: 0; right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(184,134,11,0.5), transparent);
+    }
+
+    .hero-overline {
+      font-size: 11px; font-weight: 500;
+      letter-spacing: 3px; text-transform: uppercase;
+      color: var(--gold-warm);
+      margin-bottom: 28px;
+      display: flex; align-items: center; gap: 12px;
+    }
+
+    .hero-overline::before {
+      content: '';
+      width: 24px; height: 1px;
+      background: var(--gold-warm);
+    }
+
+    .hero h1 {
+      font-family: 'EB Garamond', serif;
+      font-size: clamp(34px, 3.5vw, 54px);
+      font-weight: 500; line-height: 1.18;
+      color: var(--white);
+      margin-bottom: 28px;
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: rgba(255,255,255,0.6);
+    }
+
+    .hero-body {
+      font-size: 15px; line-height: 1.8;
+      color: rgba(255,255,255,0.55);
+      font-weight: 300; max-width: 440px;
+      margin-bottom: 44px;
+    }
+
+    .hero-ctas { display: flex; gap: 12px; flex-wrap: wrap; }
+
+    .btn-dark {
+      background: var(--gold);
+      color: var(--white); text-decoration: none;
+      padding: 12px 28px; font-size: 13px; font-weight: 500;
+      letter-spacing: 0.3px;
+      transition: background 0.2s;
+      display: inline-block;
+    }
+
+    .btn-dark:hover { background: var(--gold-warm); }
+
+    .btn-ghost {
+      border: 1px solid rgba(255,255,255,0.2);
+      color: rgba(255,255,255,0.7); text-decoration: none;
+      padding: 12px 28px; font-size: 13px; font-weight: 400;
+      letter-spacing: 0.3px;
+      transition: all 0.2s;
+      display: inline-block;
+    }
+
+    .btn-ghost:hover { border-color: rgba(255,255,255,0.5); color: var(--white); }
+
+    .hero-right {
+      background: var(--fog);
+      padding: 80px 7% 80px 8%;
+      display: flex; flex-direction: column; justify-content: center;
+      border-left: 1px solid var(--rule);
+    }
+
+    .hero-right-label {
+      font-size: 11px; font-weight: 500; letter-spacing: 2.5px;
+      text-transform: uppercase; color: var(--mist);
+      margin-bottom: 36px;
+    }
+
+    .service-list { list-style: none; }
+
+    .service-item {
+      display: flex; align-items: flex-start; gap: 20px;
+      padding: 22px 0;
+      border-bottom: 1px solid var(--rule);
+      cursor: default;
+    }
+
+    .service-item:first-child { border-top: 1px solid var(--rule); }
+
+    .service-num {
+      font-family: 'EB Garamond', serif;
+      font-size: 13px; color: var(--mist);
+      margin-top: 2px; flex-shrink: 0;
+      width: 20px;
+    }
+
+    .service-name {
+      font-size: 15px; font-weight: 500; color: var(--ink);
+      margin-bottom: 3px;
+    }
+
+    .service-desc { font-size: 13px; color: var(--ash); line-height: 1.55; }
+
+    .hero-bottom-note {
+      margin-top: 36px; padding-top: 24px;
+      border-top: 1px solid var(--rule);
+      font-size: 12px; color: var(--mist);
+      line-height: 1.7;
+    }
+
+    /* ── DIVIDER ── */
+    .divider { height: 1px; background: var(--rule); }
+
+    /* ── SECTION COMMONS ── */
+    .section { padding: 88px 7%; }
+
+    .section-flag {
+      font-size: 11px; font-weight: 500; letter-spacing: 3px;
+      text-transform: uppercase; color: var(--mist);
+      margin-bottom: 14px;
+    }
+
+    .section-h {
+      font-family: 'EB Garamond', serif;
+      font-size: clamp(26px, 2.8vw, 40px);
+      font-weight: 500; color: var(--ink);
+      line-height: 1.22; margin-bottom: 16px;
+    }
+
+    .section-p {
+      font-size: 15px; color: var(--ash);
+      line-height: 1.75; max-width: 520px;
+    }
+
+    .section-hd { margin-bottom: 56px; }
+
+    /* reveal */
+    .fade {
+      opacity: 0; transform: translateY(20px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+    .fade.in { opacity: 1; transform: none; }
+
+    /* ── PILLARS ── */
+    .pillars { background: var(--white); }
+
+    .pillars-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 0; border: 1px solid var(--rule);
+    }
+
+    .pillar {
+      padding: 40px 36px;
+      border-right: 1px solid var(--rule);
+      position: relative; transition: background 0.25s;
+    }
+
+    .pillar:last-child { border-right: none; }
+    .pillar:hover { background: var(--fog); }
+
+    .pillar-num {
+      font-family: 'EB Garamond', serif;
+      font-size: 13px; color: var(--mist);
+      margin-bottom: 20px; display: block;
+    }
+
+    .pillar-title {
+      font-family: 'EB Garamond', serif;
+      font-size: 22px; font-weight: 500;
+      color: var(--ink); margin-bottom: 12px;
+      line-height: 1.25;
+    }
+
+    .pillar-text { font-size: 14px; color: var(--ash); line-height: 1.7; }
+
+    .pillar-rule {
+      width: 28px; height: 1px;
+      background: var(--gold);
+      margin-bottom: 20px;
+    }
+
+    /* ── PRICING ── */
+    .pricing { background: var(--fog); }
+
+    .pricing-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 0; border: 1px solid var(--border);
+    }
+
+    .p-tier {
+      background: var(--white);
+      border-right: 1px solid var(--border);
+      display: flex; flex-direction: column;
+      transition: all 0.25s;
+    }
+
+    .p-tier:last-child { border-right: none; }
+    .p-tier:hover { z-index: 1; box-shadow: 0 8px 32px rgba(18,36,58,0.1); }
+
+    .p-tier.highlight {
+      background: var(--ink); border-right-color: transparent;
+    }
+
+    .p-head {
+      padding: 32px 32px 24px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .p-tier.highlight .p-head { border-bottom-color: rgba(255,255,255,0.1); }
+
+    .p-label {
+      font-size: 11px; font-weight: 500; letter-spacing: 2.5px;
+      text-transform: uppercase; color: var(--mist);
+      margin-bottom: 16px;
+    }
+
+    .p-tier.highlight .p-label { color: var(--gold-warm); }
+
+    .p-amt {
+      font-family: 'EB Garamond', serif;
+      font-size: 34px; font-weight: 500;
+      color: var(--ink); line-height: 1;
+    }
+
+    .p-tier.highlight .p-amt { color: var(--white); }
+
+    .p-sub {
+      font-size: 12px; color: var(--mist);
+      margin-top: 6px; line-height: 1.5;
+    }
+
+    .p-body { padding: 28px 32px 32px; flex: 1; }
+
+    .p-list { list-style: none; }
+
+    .p-list li {
+      font-size: 13px; color: var(--ash);
+      padding: 9px 0; border-bottom: 1px solid var(--rule);
+      display: flex; align-items: flex-start; gap: 10px;
+      line-height: 1.45;
+    }
+
+    .p-tier.highlight .p-list li { color: rgba(255,255,255,0.65); border-bottom-color: rgba(255,255,255,0.08); }
+
+    .p-list li::before {
+      content: '—'; color: var(--gold);
+      font-family: 'EB Garamond', serif;
+      flex-shrink: 0; margin-top: 1px;
+    }
+
+    .p-tier.highlight .p-list li::before { color: var(--gold-warm); }
+
+    .p-cta {
+      display: block; margin: 24px 32px 32px;
+      text-align: center; text-decoration: none;
+      padding: 12px; font-size: 13px; font-weight: 500;
+      border: 1px solid var(--ink); color: var(--ink);
+      letter-spacing: 0.3px; transition: all 0.2s;
+    }
+
+    .p-cta:hover { background: var(--ink); color: var(--white); }
+
+    .p-tier.highlight .p-cta {
+      border-color: var(--gold); background: var(--gold); color: var(--white);
+    }
+
+    .p-tier.highlight .p-cta:hover { background: var(--gold-warm); border-color: var(--gold-warm); }
+
+    /* ── PROCESS ── */
+    .process { background: var(--white); }
+
+    .process-row {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      gap: 0; border-top: 1px solid var(--rule);
+    }
+
+    .proc-step {
+      padding: 40px 32px 40px 0;
+      border-right: 1px solid var(--rule);
+    }
+
+    .proc-step:last-child { border-right: none; padding-right: 0; }
+    .proc-step:first-child { padding-left: 0; }
+    .proc-step + .proc-step { padding-left: 32px; }
+
+    .proc-n {
+      font-family: 'EB Garamond', serif;
+      font-size: 42px; font-weight: 400;
+      color: var(--rule); line-height: 1;
+      margin-bottom: 16px;
+    }
+
+    .proc-title {
+      font-size: 15px; font-weight: 500;
+      color: var(--ink); margin-bottom: 8px;
+    }
+
+    .proc-text { font-size: 13px; color: var(--ash); line-height: 1.65; }
+
+    /* ── ABOUT / PARTNERS ── */
+    .about {
+      background: var(--fog);
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 0;
+    }
+
+    .about-left {
+      padding: 88px 7%;
+      border-right: 1px solid var(--rule);
+    }
+
+    .about-right { padding: 88px 7%; }
+
+    .partner-card {
+      padding: 28px 0;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .partner-card:first-of-type { border-top: 1px solid var(--rule); }
+
+    .partner-name {
+      font-family: 'EB Garamond', serif;
+      font-size: 19px; font-weight: 500;
+      color: var(--ink); margin-bottom: 3px;
+    }
+
+    .partner-title {
+      font-size: 12px; font-weight: 500;
+      letter-spacing: 1.5px; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 10px;
+    }
+
+    .partner-bio { font-size: 13px; color: var(--ash); line-height: 1.7; }
+
+    /* ── CONTACT ── */
+    .contact { background: var(--white); }
+
+    .contact-inner {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 80px; align-items: start;
+    }
+
+    .contact-meta {
+      margin-top: 36px;
+      border-top: 1px solid var(--rule);
+    }
+
+    .contact-row {
+      display: flex; gap: 16px;
+      padding: 18px 0;
+      border-bottom: 1px solid var(--rule);
+      align-items: flex-start;
+    }
+
+    .contact-row-label {
+      font-size: 11px; font-weight: 500; letter-spacing: 1.5px;
+      text-transform: uppercase; color: var(--mist);
+      width: 80px; flex-shrink: 0; margin-top: 2px;
+    }
+
+    .contact-row-val {
+      font-size: 14px; color: var(--ink); line-height: 1.55;
+    }
+
+    .wa-link {
+      display: inline-flex; align-items: center; gap: 8px;
+      margin-top: 28px; font-size: 13px; font-weight: 500;
+      color: var(--white); background: #1A7E3E;
+      padding: 11px 22px; text-decoration: none;
+      transition: background 0.2s;
+    }
+
+    .wa-link:hover { background: #15622f; }
+
+    /* Form */
+    .form-card {
+      background: var(--fog);
+      padding: 40px;
+      border: 1px solid var(--rule);
+    }
+
+    .form-card h3 {
+      font-family: 'EB Garamond', serif;
+      font-size: 24px; font-weight: 500;
+      color: var(--ink); margin-bottom: 28px;
+    }
+
+    .fg { margin-bottom: 16px; }
+
+    .fg label {
+      display: block; font-size: 11px; font-weight: 500;
+      letter-spacing: 1.5px; text-transform: uppercase;
+      color: var(--ash); margin-bottom: 7px;
+    }
+
+    .fg input, .fg select, .fg textarea {
+      width: 100%; padding: 11px 14px;
+      border: 1px solid var(--border);
+      background: var(--white);
+      font-size: 14px; font-family: 'Outfit', sans-serif;
+      color: var(--ink);
+      transition: border-color 0.2s;
+      appearance: none;
+      -webkit-appearance: none;
+    }
+
+    .fg input:focus, .fg select:focus, .fg textarea:focus {
+      outline: none; border-color: var(--ink);
+    }
+
+    .fg textarea { height: 96px; resize: vertical; }
+
+    .fg-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+    .btn-submit {
+      width: 100%; background: var(--ink); color: var(--white);
+      padding: 13px; border: none; font-size: 13px;
+      font-weight: 500; font-family: 'Outfit', sans-serif;
+      letter-spacing: 0.5px; cursor: pointer;
+      transition: background 0.2s; margin-top: 8px;
+    }
+
+    .btn-submit:hover { background: var(--ink-soft); }
+
+    #success {
+      display: none;
+      background: var(--white); border: 1px solid var(--rule);
+      padding: 36px; text-align: center; margin-top: 12px;
+    }
+
+    #success h4 {
+      font-family: 'EB Garamond', serif;
+      font-size: 22px; color: var(--ink); margin-bottom: 8px;
+    }
+
+    #success p { font-size: 14px; color: var(--ash); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--ink);
+      padding: 52px 7% 32px;
+    }
+
+    .footer-top {
+      display: grid; grid-template-columns: 1.8fr 1fr 1fr 1fr;
+      gap: 40px; padding-bottom: 40px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      margin-bottom: 28px;
+    }
+
+    .footer-brand {
+      font-family: 'EB Garamond', serif;
+      font-size: 19px; font-weight: 500;
+      color: var(--white); margin-bottom: 10px;
+    }
+
+    .footer-brand-sub {
+      font-size: 13px; color: rgba(255,255,255,0.35);
+      line-height: 1.7; max-width: 280px;
+    }
+
+    .footer-col h5 {
+      font-size: 11px; font-weight: 500; letter-spacing: 2px;
+      text-transform: uppercase; color: var(--gold-warm);
+      margin-bottom: 18px;
+    }
+
+    .footer-col a {
+      display: block; font-size: 13px;
+      color: rgba(255,255,255,0.45); text-decoration: none;
+      margin-bottom: 10px; transition: color 0.2s;
+    }
+
+    .footer-col a:hover { color: rgba(255,255,255,0.8); }
+
+    .footer-bottom {
+      display: flex; justify-content: space-between;
+      align-items: center; font-size: 12px;
+      color: rgba(255,255,255,0.25); flex-wrap: wrap; gap: 8px;
+    }
+
+    /* ── RESPONSIVE: TABLET ── */
+    @media (max-width: 960px) {
+      nav { padding: 0 5%; }
+      .nav-links { display: none; }
+      .nav-mobile-toggle { display: block; }
+
+      /* Mobile menu */
+      .mobile-menu {
+        display: none;
+        position: fixed; top: 64px; left: 0; right: 0;
+        background: var(--white);
+        border-bottom: 1px solid var(--rule);
+        padding: 20px 5%;
+        z-index: 99;
+        box-shadow: 0 8px 24px rgba(18,36,58,0.08);
+      }
+
+      .mobile-menu.open { display: block; }
+
+      .mobile-menu a {
+        display: block; padding: 14px 0;
+        border-bottom: 1px solid var(--rule);
+        font-size: 14px; color: var(--ash);
+        text-decoration: none; font-weight: 400;
+      }
+
+      .mobile-menu a:last-child {
+        border-bottom: none;
+        color: var(--ink); font-weight: 500;
+        margin-top: 4px;
+      }
+
+      .hero { grid-template-columns: 1fr; min-height: auto; }
+      .hero-left { padding: 64px 5%; min-height: 60vh; }
+      .hero-right { border-left: none; border-top: 1px solid var(--rule); padding: 52px 5%; }
+
+      .pillars-grid { grid-template-columns: 1fr; }
+      .pillar { border-right: none; border-bottom: 1px solid var(--rule); padding: 36px 28px; }
+      .pillar:last-child { border-bottom: none; }
+
+      .pricing-grid { grid-template-columns: 1fr; }
+      .p-tier { border-right: none; border-bottom: 1px solid var(--border); }
+      .p-tier:last-child { border-bottom: none; }
+
+      .process-row { grid-template-columns: 1fr 1fr; }
+      .proc-step {
+        padding: 32px 24px !important;
+        border-right: 1px solid var(--rule);
+        border-bottom: 1px solid var(--rule);
+      }
+      .proc-step:nth-child(2n) { border-right: none; }
+      .proc-step:nth-last-child(-n+2) { border-bottom: none; }
+
+      .about { grid-template-columns: 1fr; }
+      .about-left {
+        border-right: none; border-bottom: 1px solid var(--rule);
+        padding: 64px 5% 52px;
+      }
+      .about-right { padding: 52px 5% 64px; }
+
+      .contact-inner { grid-template-columns: 1fr; gap: 48px; }
+
+      .footer-top { grid-template-columns: 1fr 1fr; }
+
+      .section { padding: 72px 5%; }
+    }
+
+    /* ── RESPONSIVE: MOBILE ── */
+    @media (max-width: 560px) {
+      nav { padding: 0 5%; }
+
+      .hero-left { padding: 52px 5%; min-height: auto; }
+      .hero-right { padding: 44px 5%; }
+
+      .hero h1 { font-size: clamp(30px, 8vw, 40px); }
+
+      .hero-ctas { flex-direction: column; }
+      .btn-dark, .btn-ghost { text-align: center; }
+
+      .section { padding: 56px 5%; }
+
+      .pillar { padding: 32px 20px; }
+
+      .p-head { padding: 24px 24px 20px; }
+      .p-body { padding: 20px 24px 24px; }
+      .p-cta { margin: 16px 24px 24px; }
+      .p-amt { font-size: 28px; }
+
+      .proc-step { padding: 28px 16px !important; }
+
+      .form-card { padding: 28px 20px; }
+      .fg-row { grid-template-columns: 1fr; }
+
+      .footer-top { grid-template-columns: 1fr; gap: 32px; }
+      .footer-bottom { flex-direction: column; align-items: flex-start; gap: 6px; }
+
+      .about-left, .about-right { padding: 52px 5%; }
+
+      .section-hd { margin-bottom: 40px; }
+
+      .contact-inner { gap: 36px; }
+
+      .process-row { grid-template-columns: 1fr; }
+      .proc-step {
+        border-right: none !important;
+        border-bottom: 1px solid var(--rule) !important;
+        padding: 28px 0 !important;
+      }
+      .proc-step:last-child { border-bottom: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#" class="nav-logo">
+    <div class="nav-mark">L</div>
+    <span class="nav-wordmark">LedgerWise Partners</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#about">The Firm</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="#contact" class="nav-contact">Submit an Enquiry</a></li>
+  </ul>
+  <button class="nav-mobile-toggle" id="menuToggle" aria-label="Open menu">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+      <line x1="3" y1="6" x2="21" y2="6"/>
+      <line x1="3" y1="12" x2="21" y2="12"/>
+      <line x1="3" y1="18" x2="21" y2="18"/>
+    </svg>
+  </button>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#services" onclick="closeMobileMenu()">Services</a>
+  <a href="#about" onclick="closeMobileMenu()">The Firm</a>
+  <a href="#contact" onclick="closeMobileMenu()">Contact</a>
+  <a href="#contact" onclick="closeMobileMenu()">Submit an Enquiry</a>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-overline">Accra, Ghana · ICAG Members</div>
+    <h1>Accounting and<br />bookkeeping for<br /><em>Ghanaian businesses.</em></h1>
+    <p class="hero-body">LedgerWise Partners is an accounting and bookkeeping practice led by two Chartered Accountants. We serve small and medium-sized enterprises across Ghana, providing professional financial management services.</p>
+    <div class="hero-ctas">
+      <a href="#contact" class="btn-dark">Submit an Enquiry</a>
+      <a href="#services" class="btn-ghost">Our Services</a>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="hero-right-label">Areas of Practice</div>
+    <ul class="service-list">
+      <li class="service-item">
+        <span class="service-num">01</span>
+        <div class="service-content">
+          <div class="service-name">Bookkeeping</div>
+          <div class="service-desc">Monthly recording, bank reconciliation, and financial reporting, conducted accurately and to schedule.</div>
+        </div>
+      </li>
+      <li class="service-item">
+        <span class="service-num">02</span>
+        <div class="service-content">
+          <div class="service-name">Financial Statements</div>
+          <div class="service-desc">Periodic accounts prepared in accordance with IFRS standards, suitable for presentation to banks and investors.</div>
+        </div>
+      </li>
+      <li class="service-item">
+        <span class="service-num">03</span>
+        <div class="service-content">
+          <div class="service-name">GRA Tax Compliance</div>
+          <div class="service-desc">VAT, PAYE, and income tax returns prepared and submitted to the Ghana Revenue Authority within statutory deadlines.</div>
+        </div>
+      </li>
+      <li class="service-item">
+        <span class="service-num">04</span>
+        <div class="service-content">
+          <div class="service-name">Payroll Administration</div>
+          <div class="service-desc">End-to-end payroll processing with SSNIT contributions and PAYE submissions managed on your behalf.</div>
+        </div>
+      </li>
+      <li class="service-item">
+        <span class="service-num">05</span>
+        <div class="service-content">
+          <div class="service-name">Management Accounts</div>
+          <div class="service-desc">Periodic management reporting providing a clear and current picture of the business's financial position.</div>
+        </div>
+      </li>
+    </ul>
+    <p class="hero-bottom-note">The firm operates on QuickBooks Online. All clients have access to a real-time view of their accounts at all times.</p>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- PILLARS -->
+<section class="pillars section fade" id="about">
+  <div class="section-hd">
+    <div class="section-flag">Our Approach</div>
+    <h2 class="section-h">The principles that guide our practice</h2>
+    <p class="section-p">Both partners are Chartered Accountants and ICAG members who have chosen to focus on the SME sector — applying the standards of a professional firm to the scale and requirements of growing businesses.</p>
+  </div>
+  <div class="pillars-grid">
+    <div class="pillar fade">
+      <span class="pillar-num">01</span>
+      <div class="pillar-rule"></div>
+      <h3 class="pillar-title">Professional<br />Qualifications</h3>
+      <p class="pillar-text">Both founding partners are ICAG member Chartered Accountants. The firm is in the process of obtaining its practice licence; in the interim, all engagements are conducted to the highest professional standards.</p>
+    </div>
+    <div class="pillar fade" style="transition-delay:0.1s">
+      <span class="pillar-num">02</span>
+      <div class="pillar-rule"></div>
+      <h3 class="pillar-title">SME<br />Specialisation</h3>
+      <p class="pillar-text">Our practice is structured exclusively around the needs of small and medium-sized enterprises. We have a working knowledge of the financial pressures, cash flow realities, and compliance needs that characterise the SME landscape in Ghana.</p>
+    </div>
+    <div class="pillar fade" style="transition-delay:0.2s">
+      <span class="pillar-num">03</span>
+      <div class="pillar-rule"></div>
+      <h3 class="pillar-title">Direct Partner<br />Engagement</h3>
+      <p class="pillar-text">Each client engages directly with one of the founding partners. Fees are agreed in writing prior to commencement, and reporting is clear and consistent. Engagement terms, scope, and deliverables are defined upfront.</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- PRICING -->
+<section class="pricing section" id="services">
+  <div class="section-hd fade">
+    <div class="section-flag">Service Packages</div>
+    <h2 class="section-h">Fixed monthly retainers</h2>
+    <p class="section-p">The firm operates on monthly retainer arrangements so that clients have certainty over their costs. Fees vary by transaction volume and service scope. Where your requirements extend beyond these standard packages, we can discuss custom arrangements.</p>
+  </div>
+  <div class="pricing-grid">
+
+    <div class="p-tier fade">
+      <div class="p-head">
+        <div class="p-label">Starter</div>
+        <div class="p-amt">GHS 800 – 1,500</div>
+        <div class="p-sub">Per month · Up to 100 transactions</div>
+      </div>
+      <ul class="p-list p-body">
+        <li>Monthly bookkeeping and data entry</li>
+        <li>Bank reconciliation</li>
+        <li>Monthly financial summary report</li>
+        <li>GRA filing support</li>
+        <li>Client access via WhatsApp and email</li>
+      </ul>
+      <a href="#contact" class="p-cta">Submit an Enquiry</a>
+    </div>
+
+    <div class="p-tier highlight fade" style="transition-delay:0.1s">
+      <div class="p-head">
+        <div class="p-label">Growth</div>
+        <div class="p-amt">GHS 2,000 – 4,000</div>
+        <div class="p-sub">Per month · 1–10 staff · Up to 400 transactions</div>
+      </div>
+      <ul class="p-list p-body">
+        <li>All Starter package services</li>
+        <li>Payroll processing for up to 10 staff</li>
+        <li>VAT and PAYE filing with the GRA</li>
+        <li>Quarterly management accounts</li>
+        <li>Cash flow statement</li>
+        <li>Priority response within 4 business hours</li>
+      </ul>
+      <a href="#contact" class="p-cta">Submit an Enquiry</a>
+    </div>
+
+    <div class="p-tier fade" style="transition-delay:0.2s">
+      <div class="p-head">
+        <div class="p-label">Premium</div>
+        <div class="p-amt">GHS 5,000 – 9,000</div>
+        <div class="p-sub">Per month · 400+ transactions</div>
+      </div>
+      <ul class="p-list p-body">
+        <li>All Growth package services</li>
+        <li>Annual financial statements</li>
+        <li>Corporate tax return filing</li>
+        <li>Monthly management review call</li>
+        <li>Budget versus actual variance reporting</li>
+        <li>Loan readiness preparation</li>
+        <li>Dedicated partner contact</li>
+      </ul>
+      <a href="#contact" class="p-cta">Submit an Enquiry</a>
+    </div>
+
+  </div>
+  <p style="margin-top:28px; font-size:13px; color:var(--mist);">All fees are quoted in Ghana Cedis and exclude VAT where applicable. Package pricing is reviewed annually.</p>
+</section>
+
+<div class="divider"></div>
+
+<!-- PROCESS -->
+<section class="process section" id="process">
+  <div class="section-hd fade">
+    <div class="section-flag">Client Onboarding</div>
+    <h2 class="section-h">How an engagement begins</h2>
+  </div>
+  <div class="process-row">
+    <div class="proc-step fade">
+      <div class="proc-n">01</div>
+      <div class="proc-title">Initial Consultation</div>
+      <p class="proc-text">We discuss your business, your current record-keeping arrangements, and your accounting requirements. There is no obligation at this stage.</p>
+    </div>
+    <div class="proc-step fade" style="transition-delay:0.1s">
+      <div class="proc-n">02</div>
+      <div class="proc-title">Engagement Letter</div>
+      <p class="proc-text">Scope, deliverables, and fees are agreed and confirmed in writing before any work commences. The terms of the engagement are clear from the outset.</p>
+    </div>
+    <div class="proc-step fade" style="transition-delay:0.15s">
+      <div class="proc-n">03</div>
+      <div class="proc-title">Setup and Migration</div>
+      <p class="proc-text">We configure your QuickBooks Online account, organise historical records where required, and bring your books into a structured and compliant state.</p>
+    </div>
+    <div class="proc-step fade" style="transition-delay:0.2s">
+      <div class="proc-n">04</div>
+      <div class="proc-title">Ongoing Service</div>
+      <p class="proc-text">Books are maintained monthly, reports are delivered to agreed timelines, and statutory filings are submitted within prescribed deadlines.</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ABOUT THE PARTNERS -->
+<div class="about" id="firm">
+  <div class="about-left fade">
+    <div class="section-flag">The Firm</div>
+    <h2 class="section-h">About LedgerWise Partners</h2>
+    <p class="section-p">LedgerWise Partners is an accounting and bookkeeping practice established by two Chartered Accountants based in Accra. The firm serves small and medium-sized businesses across Ghana, providing financial accounting, tax advisory, and business support services.</p>
+    <p class="section-p" style="margin-top:16px">Both partners are ICAG members, and the firm is in the process of obtaining its practice licence. All client engagements are conducted to the professional standards required by the Institute of Chartered Accountants, Ghana.</p>
+    <p class="section-p" style="margin-top:16px">The firm operates primarily on a remote and hybrid basis, utilising cloud accounting technology that provides clients with real-time visibility of their financial position and reduces the administrative burden of record-keeping.</p>
+  </div>
+  <div class="about-right fade" style="transition-delay:0.1s">
+    <div class="section-flag" style="margin-bottom:28px">The Partners</div>
+
+    <div class="partner-card">
+      <div class="partner-name">Partner One</div>
+      <div class="partner-title">Founding Partner — CA (ICAG)</div>
+      <p class="partner-bio">Chartered Accountant and ICAG member. Responsible for client relationships, business development, and tax advisory services. Brings professional experience in financial reporting, corporate taxation, and regulatory compliance.</p>
+    </div>
+
+    <div class="partner-card">
+      <div class="partner-name">Partner Two</div>
+      <div class="partner-title">Founding Partner — CA (ICAG)</div>
+      <p class="partner-bio">Chartered Accountant and ICAG member. Responsible for service delivery, technology infrastructure, and quality assurance. Accountable for ensuring that all accounts, reports, and filings meet the highest standards of accuracy and timeliness.</p>
+    </div>
+
+    <p style="font-size:13px; color:var(--mist); margin-top:24px; line-height:1.7;">Full partner profiles will be published upon issuance of the firm's practice licence.</p>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- CONTACT -->
+<section class="contact section" id="contact">
+  <div class="contact-inner">
+    <div class="contact-left fade">
+      <div class="section-flag">Contact</div>
+      <h2 class="section-h">Submit an enquiry</h2>
+      <p class="section-p">To discuss your accounting requirements or seek further information about our services, please complete the enquiry form or contact us by the details below. We respond to all enquiries within one working day.</p>
+
+      <div class="contact-meta">
+        <div class="contact-row">
+          <div class="contact-row-label">Location</div>
+          <div class="contact-row-val">Greater Accra Region, Ghana<br /><span style="font-size:12px;color:var(--mist)">Consultations available remotely or in person, by appointment</span></div>
+        </div>
+        <div class="contact-row">
+          <div class="contact-row-label">Email</div>
+          <div class="contact-row-val"><a href="mailto:kwesilarbi4@gmail.com" style="color:inherit;text-decoration:none;">kwesilarbi4@gmail.com</a></div>
+        </div>
+        <div class="contact-row">
+          <div class="contact-row-label">Phone</div>
+          <div class="contact-row-val">
+            <a href="tel:+233555183105" style="color:inherit;text-decoration:none;">+233 55 518 3105</a><br />
+            <a href="tel:+233547528695" style="color:inherit;text-decoration:none;">+233 54 752 8695</a>
+          </div>
+        </div>
+        <div class="contact-row">
+          <div class="contact-row-label">Hours</div>
+          <div class="contact-row-val">Monday – Friday, 08:00 – 18:00</div>
+        </div>
+      </div>
+
+      <a href="https://wa.me/233555183105" class="wa-link" target="_blank">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.614.118-.266-.134-1.084-.401-2.063-1.27-.764-.684-1.28-1.529-1.436-1.926-.091-.22-.001-.338.19-.507.164-.161.36-.42.54-.63.112-.133.187-.217.279-.363.091-.146.046-.266-.023-.373-.069-.107-.612-1.473-.84-2.016-.226-.54-.452-.467-.612-.475-.16-.008-.343-.01-.525-.01-.182 0-.479.07-.73.335-.25.265-.954.933-.954 2.27 0 1.338.976 2.633 1.112 2.814.135.181 1.904 2.909 4.613 4.086 1.528.633 2.112.649 2.876.542.277-.041.9-.184 1.088-.36.188-.176.188-.1.296-.184.108-.083.184-.22.184-.355 0-.135-.084-.312-.184-.363z"/></svg>
+        Contact us on WhatsApp
+      </a>
+    </div>
+
+    <div class="fade" style="transition-delay:0.1s">
+      <div class="form-card">
+        <h3>Enquiry Form</h3>
+        <form id="enquiry-form" action="https://formspree.io/f/mlgznajz" method="POST" onsubmit="submitForm(event)">
+          <div class="fg-row">
+            <div class="fg">
+              <label for="name">Full Name</label>
+              <input type="text" id="name" name="name" required />
+            </div>
+            <div class="fg">
+              <label for="email">Email Address</label>
+              <input type="email" id="email" name="email" required />
+            </div>
+          </div>
+          <div class="fg-row">
+            <div class="fg">
+              <label for="company">Company Name</label>
+              <input type="text" id="company" name="company" required />
+            </div>
+            <div class="fg">
+              <label for="phone">Phone Number</label>
+              <input type="tel" id="phone" name="phone" />
+            </div>
+          </div>
+          <div class="fg">
+            <label for="service">Service of Interest</label>
+            <select id="service" name="service">
+              <option value="">Select a service</option>
+              <option value="Bookkeeping">Bookkeeping</option>
+              <option value="Financial Statements">Financial Statements</option>
+              <option value="Tax Compliance">Tax Compliance</option>
+              <option value="Payroll">Payroll Administration</option>
+              <option value="Management Accounts">Management Accounts</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+          <div class="fg">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" required></textarea>
+          </div>
+          <button type="submit" class="btn-submit">Submit Enquiry</button>
+          <div id="success">
+            <h4>Enquiry Received</h4>
+            <p>Thank you for reaching out. We'll respond within one business day.</p>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div>
+      <div class="footer-brand">LedgerWise Partners</div>
+      <div class="footer-brand-sub">An accounting and bookkeeping practice led by Chartered Accountants, serving small and medium-sized enterprises across Ghana.</div>
+    </div>
+    <div class="footer-col">
+      <h5>Services</h5>
+      <a href="#services">Bookkeeping</a>
+      <a href="#services">Financial Statements</a>
+      <a href="#services">Tax Compliance</a>
+      <a href="#services">Payroll</a>
+    </div>
+    <div class="footer-col">
+      <h5>Company</h5>
+      <a href="#about">About</a>
+      <a href="#firm">The Partners</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <div class="footer-col">
+      <h5>Connect</h5>
+      <a href="https://wa.me/233555183105" target="_blank">WhatsApp</a>
+      <a href="mailto:kwesilarbi4@gmail.com">Email</a>
+      <a href="tel:+233555183105">Phone</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2026 LedgerWise Partners. All rights reserved.</p>
+    <p>Accra, Ghana</p>
+  </div>
+</footer>
+
+<script>
+  // Mobile menu toggle
+  const menuToggle = document.getElementById('menuToggle');
+  const mobileMenu = document.getElementById('mobileMenu');
+
+  menuToggle.addEventListener('click', () => {
+    mobileMenu.classList.toggle('open');
+  });
+
+  function closeMobileMenu() {
+    mobileMenu.classList.remove('open');
+  }
+
+  // Navigation scroll effect
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 0) {
+      nav.classList.add('raised');
+    } else {
+      nav.classList.remove('raised');
+    }
+  });
+
+  // Fade-in on scroll
+  const fadeElements = document.querySelectorAll('.fade');
+
+  const observerOptions = {
+    threshold: 0.1,
+    rootMargin: '0px 0px -100px 0px'
+  };
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('in');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, observerOptions);
+
+  fadeElements.forEach(el => observer.observe(el));
+
+  // Form submission
+  function submitForm(event) {
+    event.preventDefault();
+    const form = document.getElementById('enquiry-form');
+    const successMessage = document.getElementById('success');
+
+    fetch(form.action, {
+      method: form.method,
+      body: new FormData(form),
+      headers: {
+        'Accept': 'application/json'
+      }
+    }).then(response => {
+      if (response.ok) {
+        form.style.display = 'none';
+        successMessage.style.display = 'block';
+      }
+    }).catch(error => console.log('Error', error));
+  }
+</script>
+
+</body>
+</html>
